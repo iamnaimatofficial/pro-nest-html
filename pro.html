@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Prop Nest | Automated Real Estate Lead Distribution</title>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+		/>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+		/>
+		<style>
+			:root {
+				--primary: #2563eb;
+				--primary-dark: #1d4ed8;
+				--secondary: #0f172a;
+				--accent: #f59e0b;
+				--accent-light: #fbbf24;
+				--success: #10b981;
+				--gray-50: #f8fafc;
+				--gray-100: #f1f5f9;
+				--gray-200: #e2e8f0;
+				--gray-800: #1e293b;
+				--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+				--shadow-md:
+					0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+				--shadow-lg:
+					0 10px 15px -3px rgba(0, 0, 0, 0.1),
+					0 4px 6px -2px rgba(0, 0, 0, 0.05);
+				--shadow-xl:
+					0 20px 25px -5px rgba(0, 0, 0, 0.1),
+					0 10px 10px -5px rgba(0, 0, 0, 0.04);
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				font-family:
+					'Inter',
+					-apple-system,
+					BlinkMacSystemFont,
+					'Segoe UI',
+					Roboto,
+					Oxygen,
+					Ubuntu,
+					sans-serif;
+				color: var(--gray-800);
+				line-height: 1.6;
+				overflow-x: hidden;
+				background-color: var(--gray-50);
+			}
+
+			h1,
+			h2,
+			h3,
+			h4,
+			h5,
+			h6 {
+				font-family: 'Plus Jakarta Sans', sans-serif;
+				font-weight: 700;
+				line-height: 1.2;
+			}
+
+			.container-custom {
+				max-width: 1280px;
+				margin: 0 auto;
+				padding: 0 1.5rem;
+			}
+
+			/* Navigation */
+			.nav-container {
+				transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+			}
+
+			.nav-scrolled {
+				background-color: rgba(255, 255, 255, 0.95);
+				backdrop-filter: blur(10px);
+				box-shadow: var(--shadow-md);
+			}
+
+			/* Hero Section */
+			.hero-gradient {
+				background: linear-gradient(
+					135deg,
+					#1e3a8a 0%,
+					#2563eb 50%,
+					#3b82f6 100%
+				);
+				position: relative;
+				overflow: hidden;
+			}
+
+			.hero-gradient::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				background:
+					radial-gradient(
+						circle at 20% 80%,
+						rgba(120, 119, 198, 0.3) 0%,
+						transparent 50%
+					),
+					radial-gradient(
+						circle at 80% 20%,
+						rgba(255, 119, 198, 0.2) 0%,
+						transparent 50%
+					);
+			}
+
+			/* Cards */
+			.card {
+				background: white;
+				border-radius: 16px;
+				box-shadow: var(--shadow-md);
+				transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+				overflow: hidden;
+			}
+
+			.card:hover {
+				transform: translateY(-8px);
+				box-shadow: var(--shadow-xl);
+			}
+
+			.card-hover-lift {
+				transition:
+					transform 0.3s ease,
+					box-shadow 0.3s ease;
+			}
+
+			.card-hover-lift:hover {
+				transform: translateY(-6px);
+				box-shadow: var(--shadow-lg);
+			}
+
+			/* Tabs */
+			.tab-button {
+				padding: 1rem 1.5rem;
+				border-radius: 12px;
+				font-weight: 600;
+				transition: all 0.3s ease;
+				background-color: var(--gray-100);
+				color: var(--gray-800);
+				border: 2px solid transparent;
+			}
+
+			.tab-button:hover {
+				background-color: var(--gray-200);
+			}
+
+			.tab-button.active {
+				background-color: var(--primary);
+				color: white;
+				border-color: var(--primary);
+			}
+
+			.tab-content {
+				display: none;
+				animation: fadeIn 0.5s ease forwards;
+			}
+
+			.tab-content.active {
+				display: block;
+			}
+
+			/* Animations */
+			@keyframes fadeIn {
+				from {
+					opacity: 0;
+					transform: translateY(20px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			@keyframes float {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+				50% {
+					transform: translateY(-10px);
+				}
+			}
+
+			@keyframes slideInLeft {
+				from {
+					transform: translateX(-30px);
+					opacity: 0;
+				}
+				to {
+					transform: translateX(0);
+					opacity: 1;
+				}
+			}
+
+			@keyframes slideInRight {
+				from {
+					transform: translateX(30px);
+					opacity: 0;
+				}
+				to {
+					transform: translateX(0);
+					opacity: 1;
+				}
+			}
+
+			.animate-float {
+				animation: float 6s ease-in-out infinite;
+			}
+
+			.animate-slide-left {
+				animation: slideInLeft 0.8s ease forwards;
+			}
+
+			.animate-slide-right {
+				animation: slideInRight 0.8s ease forwards;
+			}
+
+			.fade-in {
+				opacity: 0;
+				animation: fadeIn 1s ease forwards;
+			}
+
+			/* Step Connector */
+			.step-connector {
+				position: absolute;
+				height: 2px;
+				background: linear-gradient(
+					90deg,
+					var(--primary) 0%,
+					var(--gray-200) 100%
+				);
+				top: 40px;
+				left: 50%;
+				width: 80%;
+				transform: translateX(-50%);
+				z-index: 0;
+			}
+
+			@media (max-width: 768px) {
+				.step-connector {
+					display: none;
+				}
+			}
+
+			/* System Flow Diagram */
+			.flow-node {
+				position: relative;
+				background: white;
+				border-radius: 12px;
+				padding: 1.5rem;
+				box-shadow: var(--shadow-md);
+				transition: all 0.3s ease;
+			}
+
+			.flow-node:hover {
+				transform: scale(1.05);
+				box-shadow: var(--shadow-lg);
+			}
+
+			.flow-arrow {
+				position: absolute;
+				width: 80px;
+				height: 3px;
+				background: linear-gradient(90deg, var(--primary) 0%, #93c5fd 100%);
+			}
+
+			.flow-arrow::after {
+				content: '';
+				position: absolute;
+				right: 0;
+				top: 50%;
+				transform: translateY(-50%);
+				width: 12px;
+				height: 12px;
+				border-right: 3px solid var(--primary);
+				border-top: 3px solid var(--primary);
+				transform: translateY(-50%) rotate(45deg);
+			}
+
+			/* Accessibility */
+			.sr-only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				white-space: nowrap;
+				border: 0;
+			}
+
+			.focus-visible:focus {
+				outline: 2px solid var(--primary);
+				outline-offset: 2px;
+			}
+
+			/* Progress Bar */
+			.progress-bar {
+				height: 4px;
+				background: linear-gradient(
+					90deg,
+					var(--primary) 0%,
+					var(--accent) 100%
+				);
+				width: 0%;
+				transition: width 0.6s ease;
+			}
+
+			/* Responsive Images */
+			.responsive-img {
+				width: 100%;
+				height: auto;
+				max-width: 100%;
+			}
+
+			/* Loading Skeleton */
+			.skeleton {
+				background: linear-gradient(
+					90deg,
+					var(--gray-200) 25%,
+					var(--gray-100) 50%,
+					var(--gray-200) 75%
+				);
+				background-size: 200% 100%;
+				animation: loading 1.5s infinite;
+			}
+
+			@keyframes loading {
+				0% {
+					background-position: 200% 0;
+				}
+				100% {
+					background-position: -200% 0;
+				}
+			}
+
+			/* Custom Scrollbar */
+			::-webkit-scrollbar {
+				width: 10px;
+			}
+
+			::-webkit-scrollbar-track {
+				background: var(--gray-100);
+			}
+
+			::-webkit-scrollbar-thumb {
+				background: var(--gray-300);
+				border-radius: 5px;
+			}
+
+			::-webkit-scrollbar-thumb:hover {
+				background: var(--gray-400);
+			}
+		</style>
+	</head>
+	<body class="bg-gray-50">
+		<!-- Navigation -->
+		<nav
+			class="nav-container fixed w-full z-50 py-4 transition-all duration-300"
+			id="navbar"
+		>
+			<div class="container-custom">
+				<div class="flex items-center justify-between">
+					<a href="#" class="flex items-center space-x-3 focus-visible">
+						<!-- <div
+							class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center shadow-md"
+						>
+							<i class="fas fa-home text-white text-lg"></i>
+						</div> -->
+						<img src="./logo.png" class="w-12 h-12 object-contian" />
+						<div>
+							<h1 class="text-xl font-bold text-gray-900">Prop Nest</h1>
+							<p class="text-xs text-gray-600">Automated Lead Distribution</p>
+						</div>
+					</a>
+
+					<div class="hidden lg:flex items-center space-x-8">
+						<a
+							href="#overview"
+							class="text-gray-700 font-medium hover:text-blue-600 transition-colors focus-visible"
+							>Overview</a
+						>
+						<a
+							href="#workflow"
+							class="text-gray-700 font-medium hover:text-blue-600 transition-colors focus-visible"
+							>Workflow</a
+						>
+						<a
+							href="#affiliates"
+							class="text-gray-700 font-medium hover:text-blue-600 transition-colors focus-visible"
+							>Affiliates</a
+						>
+						<a
+							href="#system"
+							class="text-gray-700 font-medium hover:text-blue-600 transition-colors focus-visible"
+							>System</a
+						>
+						<a
+							href="#architecture"
+							class="text-gray-700 font-medium hover:text-blue-600 transition-colors focus-visible"
+							>Architecture</a
+						>
+					</div>
+
+					<div class="flex items-center space-x-4">
+						<button
+							class="hidden md:inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all shadow-md focus-visible"
+						>
+							<i class="fas fa-play-circle mr-2"></i>
+							View Demo
+						</button>
+						<button
+							class="lg:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100 focus-visible"
+							id="mobileMenuButton"
+						>
+							<i class="fas fa-bars text-xl"></i>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Mobile Menu -->
+			<div
+				class="lg:hidden bg-white shadow-lg absolute top-full left-0 right-0 hidden transition-all duration-300"
+				id="mobileMenu"
+			>
+				<div class="container-custom py-6">
+					<div class="flex flex-col space-y-4">
+						<a
+							href="#overview"
+							class="text-gray-700 font-medium py-2 hover:text-blue-600 transition-colors focus-visible"
+							>Overview</a
+						>
+						<a
+							href="#workflow"
+							class="text-gray-700 font-medium py-2 hover:text-blue-600 transition-colors focus-visible"
+							>Workflow</a
+						>
+						<a
+							href="#affiliates"
+							class="text-gray-700 font-medium py-2 hover:text-blue-600 transition-colors focus-visible"
+							>Affiliates</a
+						>
+						<a
+							href="#system"
+							class="text-gray-700 font-medium py-2 hover:text-blue-600 transition-colors focus-visible"
+							>System</a
+						>
+						<a
+							href="#architecture"
+							class="text-gray-700 font-medium py-2 hover:text-blue-600 transition-colors focus-visible"
+							>Architecture</a
+						>
+						<button
+							class="mt-4 w-full py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all shadow-md focus-visible"
+						>
+							Get Started
+						</button>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<!-- Hero Section -->
+		<section
+			class="hero-gradient text-white pt-32 pb-20 relative overflow-hidden"
+		>
+			<div class="container-custom relative z-10">
+				<div class="grid lg:grid-cols-2 gap-12 items-center">
+					<div class="fade-in" style="animation-delay: 0.2s">
+						<div
+							class="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6"
+						>
+							<i class="fas fa-bolt text-yellow-300 mr-2"></i>
+							<span class="font-medium">Revolutionizing Real Estate Leads</span>
+						</div>
+						<h1 class="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+							Uber for <span class="text-yellow-300">Real Estate</span> Leads
+						</h1>
+						<p class="text-xl text-blue-100 mb-8 max-w-2xl">
+							Prop Nest owns the customers, verifies them, and rents them out to
+							brokers who pay-per-lead. The system decides who gets what based
+							on performance, not politics.
+						</p>
+						<div class="flex flex-col sm:flex-row gap-4">
+							<button
+								class="px-8 py-3.5 bg-white text-blue-700 font-bold rounded-xl hover:bg-gray-100 transition-all shadow-lg flex items-center justify-center focus-visible"
+							>
+								<i class="fas fa-play-circle mr-3"></i>
+								How It Works
+							</button>
+							<button
+								class="px-8 py-3.5 bg-transparent border-2 border-white text-white font-bold rounded-xl hover:bg-white/10 transition-all flex items-center justify-center focus-visible"
+							>
+								<i class="fas fa-chart-line mr-3"></i>
+								View Case Studies
+							</button>
+						</div>
+					</div>
+					<div class="relative">
+						<div class="relative animate-float">
+							<img
+								src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+								alt="Real estate professionals working with data analytics dashboard"
+								class="rounded-2xl shadow-2xl responsive-img"
+							/>
+						</div>
+						<div
+							class="absolute -bottom-6 -left-6 bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 p-6 rounded-2xl shadow-xl max-w-xs"
+						>
+							<div class="flex items-start">
+								<div class="bg-white/20 p-3 rounded-lg mr-4">
+									<i class="fas fa-robot text-2xl"></i>
+								</div>
+								<div>
+									<h3 class="font-bold text-lg mb-1">System is the Boss</h3>
+									<p class="text-sm">Zero manual negotiations or disputes</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Progress Bar -->
+			<div class="absolute bottom-0 left-0 right-0 h-1 bg-white/20">
+				<div class="progress-bar" id="heroProgress"></div>
+			</div>
+		</section>
+
+		<!-- System Overview -->
+		<section id="overview" class="py-20 bg-white">
+			<div class="container-custom">
+				<div class="text-center max-w-3xl mx-auto mb-16">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">
+						Complete System Flow
+					</h2>
+					<p class="text-xl text-gray-600">
+						A fully automated system that processes real estate leads from
+						acquisition to commission distribution
+					</p>
+				</div>
+
+				<!-- Workflow Steps -->
+				<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+					<!-- Step 1 -->
+					<div class="card p-6 text-center card-hover-lift">
+						<div
+							class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-6 shadow-md"
+						>
+							<i class="fas fa-bullseye text-white text-2xl"></i>
+						</div>
+						<div class="text-blue-600 font-bold text-sm mb-2">Step 1</div>
+						<h3 class="text-xl font-bold text-gray-900 mb-3">
+							Lead Acquisition
+						</h3>
+						<p class="text-gray-600">
+							Traffic from ads, affiliates, and referrals with automatic UTM
+							tracking
+						</p>
+					</div>
+
+					<!-- Step 2 -->
+					<div class="card p-6 text-center card-hover-lift">
+						<div
+							class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-6 shadow-md"
+						>
+							<i class="fas fa-headset text-white text-2xl"></i>
+						</div>
+						<div class="text-green-600 font-bold text-sm mb-2">Step 2</div>
+						<h3 class="text-xl font-bold text-gray-900 mb-3">
+							Tele-Sales Qualification
+						</h3>
+						<p class="text-gray-600">
+							In-house team scores leads based on budget, area, timeline, and
+							intent
+						</p>
+					</div>
+
+					<!-- Step 3 -->
+					<div class="card p-6 text-center card-hover-lift">
+						<div
+							class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-6 shadow-md"
+						>
+							<i class="fas fa-sitemap text-white text-2xl"></i>
+						</div>
+						<div class="text-purple-600 font-bold text-sm mb-2">Step 3</div>
+						<h3 class="text-xl font-bold text-gray-900 mb-3">
+							Lead Distribution
+						</h3>
+						<p class="text-gray-600">
+							Qualified leads go to marketplace or internal brokerage
+							automatically
+						</p>
+					</div>
+
+					<!-- Step 4 -->
+					<div class="card p-6 text-center card-hover-lift">
+						<div
+							class="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mx-auto mb-6 shadow-md"
+						>
+							<i class="fas fa-wallet text-white text-2xl"></i>
+						</div>
+						<div class="text-orange-600 font-bold text-sm mb-2">Step 4</div>
+						<h3 class="text-xl font-bold text-gray-900 mb-3">
+							Commission & Wallet
+						</h3>
+						<p class="text-gray-600">
+							Automated commission distribution with prepaid wallet system
+						</p>
+					</div>
+				</div>
+
+				<!-- Tabs Section -->
+				<div id="workflow" class="mt-32">
+					<h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
+						System Workflow Details
+					</h2>
+
+					<div class="bg-gray-50 rounded-2xl p-2 mb-8 flex flex-wrap gap-2">
+						<button class="tab-button active" data-tab="tab1">
+							<i class="fas fa-funnel-dollar mr-2"></i> Lead Acquisition
+						</button>
+						<button class="tab-button" data-tab="tab2">
+							<i class="fas fa-phone-alt mr-2"></i> Tele-Sales
+						</button>
+						<button class="tab-button" data-tab="tab3">
+							<i class="fas fa-code-branch mr-2"></i> Distribution
+						</button>
+						<button class="tab-button" data-tab="tab4">
+							<i class="fas fa-money-check-alt mr-2"></i> Commission
+						</button>
+					</div>
+
+					<!-- Tab Contents -->
+					<div class="tab-content active" id="tab1">
+						<div class="grid lg:grid-cols-2 gap-12 items-center">
+							<div>
+								<h3 class="text-2xl font-bold text-gray-900 mb-6">
+									Lead Acquisition Process
+								</h3>
+								<p class="text-gray-600 mb-6">
+									Our system captures leads from multiple sources with complete
+									tracking and attribution.
+								</p>
+								<div class="space-y-4">
+									<div class="flex items-start">
+										<div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4">
+											<i class="fas fa-ad"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">
+												Multi-Channel Capture
+											</h4>
+											<p class="text-gray-600">
+												Ads, affiliates, referrals, and organic traffic with UTM
+												tracking
+											</p>
+										</div>
+									</div>
+									<div class="flex items-start">
+										<div
+											class="bg-green-100 text-green-600 rounded-lg p-3 mr-4"
+										>
+											<i class="fas fa-tag"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">
+												Automatic Source Tagging
+											</h4>
+											<p class="text-gray-600">
+												Every lead is tagged with source ID for accurate
+												attribution
+											</p>
+										</div>
+									</div>
+									<div class="flex items-start">
+										<div
+											class="bg-purple-100 text-purple-600 rounded-lg p-3 mr-4"
+										>
+											<i class="fas fa-filter"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">
+												Initial Filtering
+											</h4>
+											<p class="text-gray-600">
+												Automated validation removes spam and invalid entries
+											</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="relative">
+								<img
+									src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+									alt="Digital marketing analytics dashboard showing lead sources"
+									class="rounded-2xl shadow-xl responsive-img"
+								/>
+							</div>
+						</div>
+					</div>
+
+					<div class="tab-content" id="tab2">
+						<div class="grid lg:grid-cols-2 gap-12 items-center">
+							<div class="order-2 lg:order-1">
+								<img
+									src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+									alt="Tele-sales professional qualifying leads"
+									class="rounded-2xl shadow-xl responsive-img"
+								/>
+							</div>
+							<div class="order-1 lg:order-2">
+								<h3 class="text-2xl font-bold text-gray-900 mb-6">
+									Tele-Sales Qualification
+								</h3>
+								<p class="text-gray-600 mb-6">
+									Our in-house team verifies and scores every lead based on
+									multiple criteria.
+								</p>
+								<div class="space-y-4">
+									<div class="flex items-start">
+										<div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4">
+											<i class="fas fa-money-bill-wave"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">Budget Range</h4>
+											<p class="text-gray-600">
+												Exact investment capacity assessment
+											</p>
+										</div>
+									</div>
+									<div class="flex items-start">
+										<div
+											class="bg-green-100 text-green-600 rounded-lg p-3 mr-4"
+										>
+											<i class="fas fa-map-marker-alt"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">
+												Preferred Area
+											</h4>
+											<p class="text-gray-600">
+												Location preferences and requirements
+											</p>
+										</div>
+									</div>
+									<div class="flex items-start">
+										<div
+											class="bg-purple-100 text-purple-600 rounded-lg p-3 mr-4"
+										>
+											<i class="fas fa-calendar-alt"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">Timeline</h4>
+											<p class="text-gray-600">
+												Purchase timeline and urgency assessment
+											</p>
+										</div>
+									</div>
+									<div class="flex items-start">
+										<div
+											class="bg-orange-100 text-orange-600 rounded-lg p-3 mr-4"
+										>
+											<i class="fas fa-fire"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">Intent Level</h4>
+											<p class="text-gray-600">
+												Hot/Warm/Cold classification for prioritization
+											</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="tab-content" id="tab3">
+						<div class="grid lg:grid-cols-2 gap-12 items-center">
+							<div>
+								<h3 class="text-2xl font-bold text-gray-900 mb-6">
+									Intelligent Lead Distribution
+								</h3>
+								<p class="text-gray-600 mb-6">
+									System automatically routes qualified leads to the most
+									appropriate channel.
+								</p>
+								<div class="space-y-6">
+									<div
+										class="bg-gradient-to-r from-blue-50 to-white p-5 rounded-xl border border-blue-100"
+									>
+										<div class="flex items-center mb-3">
+											<div class="bg-blue-600 text-white rounded-lg p-2 mr-4">
+												<i class="fas fa-store"></i>
+											</div>
+											<h4 class="font-bold text-gray-900">Lead Marketplace</h4>
+										</div>
+										<p class="text-gray-600">
+											External brokers purchase leads with 3-month exclusivity.
+											Instant wallet deduction on purchase.
+										</p>
+									</div>
+									<div
+										class="bg-gradient-to-r from-green-50 to-white p-5 rounded-xl border border-green-100"
+									>
+										<div class="flex items-center mb-3">
+											<div class="bg-green-600 text-white rounded-lg p-2 mr-4">
+												<i class="fas fa-users"></i>
+											</div>
+											<h4 class="font-bold text-gray-900">
+												Internal Brokerage
+											</h4>
+										</div>
+										<p class="text-gray-600">
+											Prop Nest team closes high-value leads with optimized
+											commission splits.
+										</p>
+									</div>
+								</div>
+							</div>
+							<div>
+								<img
+									src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+									alt="Distribution network visualization"
+									class="rounded-2xl shadow-xl responsive-img"
+								/>
+							</div>
+						</div>
+					</div>
+
+					<div class="tab-content" id="tab4">
+						<div class="grid lg:grid-cols-2 gap-12 items-center">
+							<div class="order-2 lg:order-1">
+								<img
+									src="https://images.unsplash.com/photo-1669060475309-33f02dc5404a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1000&q=80"
+									alt="Digital wallet and payment system interface"
+									class="rounded-2xl shadow-xl responsive-img"
+								/>
+							</div>
+							<div class="order-1 lg:order-2">
+								<h3 class="text-2xl font-bold text-gray-900 mb-6">
+									Commission & Wallet System
+								</h3>
+								<p class="text-gray-600 mb-6">
+									Fully automated financial transactions with prepaid wallet
+									system.
+								</p>
+								<div class="space-y-6">
+									<div class="flex items-start">
+										<div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4">
+											<i class="fas fa-credit-card"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">
+												Pre-paid Only System
+											</h4>
+											<p class="text-gray-600">
+												No credit terms. All transactions require wallet
+												balance.
+											</p>
+										</div>
+									</div>
+									<div class="flex items-start">
+										<div
+											class="bg-green-100 text-green-600 rounded-lg p-3 mr-4"
+										>
+											<i class="fas fa-shield-alt"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">
+												Auto-Freeze at ₹0
+											</h4>
+											<p class="text-gray-600">
+												System automatically freezes buying ability when wallet
+												reaches zero.
+											</p>
+										</div>
+									</div>
+									<div class="flex items-start">
+										<div
+											class="bg-purple-100 text-purple-600 rounded-lg p-3 mr-4"
+										>
+											<i class="fas fa-bolt"></i>
+										</div>
+										<div>
+											<h4 class="font-bold text-gray-900 mb-1">
+												Instant Deduction
+											</h4>
+											<p class="text-gray-600">
+												Wallet balance deducted immediately on lead purchase or
+												bid.
+											</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Affiliate Commission -->
+		<section id="affiliates" class="py-20 bg-gray-50">
+			<div class="container-custom">
+				<div class="text-center max-w-3xl mx-auto mb-16">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">
+						Affiliate Commission Logic
+					</h2>
+					<p class="text-xl text-gray-600">
+						Different roles, different rewards - all automatically calculated by
+						the system
+					</p>
+				</div>
+
+				<div class="grid md:grid-cols-3 gap-8">
+					<!-- Type 1 -->
+					<div class="card p-8" data-aos="fade-up">
+						<div class="flex justify-between items-start mb-8">
+							<div>
+								<div
+									class="bg-blue-100 text-blue-700 font-bold px-4 py-1.5 rounded-full text-sm inline-block mb-3"
+								>
+									TYPE 1
+								</div>
+								<h3 class="text-2xl font-bold text-gray-900">Lead Supplier</h3>
+								<p class="text-gray-600 mt-2">Brings raw lead only</p>
+							</div>
+							<div
+								class="bg-gradient-to-br from-blue-500 to-blue-700 text-white p-4 rounded-xl"
+							>
+								<i class="fas fa-user-plus text-2xl"></i>
+							</div>
+						</div>
+
+						<div class="space-y-4 mb-8">
+							<div class="bg-blue-50 p-5 rounded-xl">
+								<div class="flex items-center mb-2">
+									<div class="bg-blue-600 text-white rounded-full p-2 mr-3">
+										<i class="fas fa-arrow-right"></i>
+									</div>
+									<h4 class="font-bold text-gray-900">Option A</h4>
+								</div>
+								<p class="text-gray-700 font-medium">
+									Lead sale value (if sold in marketplace)
+								</p>
+							</div>
+							<div class="bg-blue-50 p-5 rounded-xl">
+								<div class="flex items-center mb-2">
+									<div class="bg-blue-600 text-white rounded-full p-2 mr-3">
+										<i class="fas fa-arrow-right"></i>
+									</div>
+									<h4 class="font-bold text-gray-900">Option B</h4>
+								</div>
+								<p class="text-gray-700 font-medium">
+									20% net commission (if Prop Nest closes)
+								</p>
+							</div>
+						</div>
+
+						<button
+							class="w-full py-3 bg-blue-50 text-blue-700 font-bold rounded-xl hover:bg-blue-100 transition-all focus-visible"
+						>
+							View Details <i class="fas fa-arrow-right ml-2"></i>
+						</button>
+					</div>
+
+					<!-- Type 2 -->
+					<div class="card p-8" data-aos="fade-up" data-aos-delay="100">
+						<div class="flex justify-between items-start mb-8">
+							<div>
+								<div
+									class="bg-green-100 text-green-700 font-bold px-4 py-1.5 rounded-full text-sm inline-block mb-3"
+								>
+									TYPE 2
+								</div>
+								<h3 class="text-2xl font-bold text-gray-900">
+									Ready-to-Buy Marketer
+								</h3>
+								<p class="text-gray-600 mt-2">
+									Brings qualified buyer for specific project
+								</p>
+							</div>
+							<div
+								class="bg-gradient-to-br from-green-500 to-green-700 text-white p-4 rounded-xl"
+							>
+								<i class="fas fa-bullseye text-2xl"></i>
+							</div>
+						</div>
+
+						<div class="mb-8">
+							<div
+								class="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-8 text-center text-white"
+							>
+								<div class="text-5xl font-bold mb-2">40%</div>
+								<div class="text-xl font-medium">Commission</div>
+								<p class="text-green-100 mt-2">On successful deal closure</p>
+							</div>
+						</div>
+
+						<button
+							class="w-full py-3 bg-green-50 text-green-700 font-bold rounded-xl hover:bg-green-100 transition-all focus-visible"
+						>
+							View Details <i class="fas fa-arrow-right ml-2"></i>
+						</button>
+					</div>
+
+					<!-- Type 3 -->
+					<div class="card p-8" data-aos="fade-up" data-aos-delay="200">
+						<div class="flex justify-between items-start mb-8">
+							<div>
+								<div
+									class="bg-purple-100 text-purple-700 font-bold px-4 py-1.5 rounded-full text-sm inline-block mb-3"
+								>
+									TYPE 3
+								</div>
+								<h3 class="text-2xl font-bold text-gray-900">
+									Freelance Broker
+								</h3>
+								<p class="text-gray-600 mt-2">
+									Closes deal under Prop Nest license
+								</p>
+							</div>
+							<div
+								class="bg-gradient-to-br from-purple-500 to-purple-700 text-white p-4 rounded-xl"
+							>
+								<i class="fas fa-user-tie text-2xl"></i>
+							</div>
+						</div>
+
+						<div class="mb-8">
+							<div
+								class="bg-gradient-to-r from-purple-50 to-white rounded-2xl p-6 border border-purple-100"
+							>
+								<div class="flex items-center justify-between mb-6">
+									<div class="text-center">
+										<div class="text-4xl font-bold text-purple-700">80%</div>
+										<div class="text-sm text-gray-600 mt-1">
+											Broker Commission
+										</div>
+									</div>
+									<div class="text-purple-300 text-2xl">
+										<i class="fas fa-arrow-right"></i>
+									</div>
+									<div class="text-center">
+										<div class="text-4xl font-bold text-purple-900">20%</div>
+										<div class="text-sm text-gray-600 mt-1">Prop Nest Fee</div>
+									</div>
+								</div>
+								<div class="text-center text-gray-600">
+									<i class="fas fa-info-circle mr-2"></i>
+									Platform provides license, support & infrastructure
+								</div>
+							</div>
+						</div>
+
+						<button
+							class="w-full py-3 bg-purple-50 text-purple-700 font-bold rounded-xl hover:bg-purple-100 transition-all focus-visible"
+						>
+							View Details <i class="fas fa-arrow-right ml-2"></i>
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- System Architecture -->
+		<section id="architecture" class="py-20 bg-white">
+			<div class="container-custom">
+				<div class="text-center max-w-3xl mx-auto mb-16">
+					<h2 class="text-4xl font-bold text-gray-900 mb-4">
+						System Architecture & Principles
+					</h2>
+					<p class="text-xl text-gray-600">
+						Built like a vending machine: insert money, press button, get
+						product. No negotiations. No exceptions.
+					</p>
+				</div>
+
+				<div class="grid lg:grid-cols-2 gap-12 mb-20">
+					<!-- Left Column -->
+					<div data-aos="fade-right">
+						<h3 class="text-3xl font-bold text-gray-900 mb-8 flex items-center">
+							<div
+								class="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl p-3 mr-4"
+							>
+								<i class="fas fa-sitemap"></i>
+							</div>
+							Architecture Principles
+						</h3>
+
+						<div class="space-y-6">
+							<div class="card p-6 border-l-4 border-blue-500">
+								<div class="flex items-start">
+									<div class="bg-blue-100 text-blue-600 rounded-xl p-3 mr-4">
+										<i class="fas fa-bolt"></i>
+									</div>
+									<div>
+										<h4 class="text-xl font-bold text-gray-900 mb-2">
+											Event-Driven Design
+										</h4>
+										<p class="text-gray-600">
+											Every action emits an event (lead created, purchased,
+											closed) for complete traceability and real-time
+											processing.
+										</p>
+									</div>
+								</div>
+							</div>
+
+							<div class="card p-6 border-l-4 border-green-500">
+								<div class="flex items-start">
+									<div class="bg-green-100 text-green-600 rounded-xl p-3 mr-4">
+										<i class="fas fa-redo"></i>
+									</div>
+									<div>
+										<h4 class="text-xl font-bold text-gray-900 mb-2">
+											Idempotency
+										</h4>
+										<p class="text-gray-600">
+											Lead purchases and wallet deductions are atomic and
+											repeatable without side effects for transaction safety.
+										</p>
+									</div>
+								</div>
+							</div>
+
+							<div class="card p-6 border-l-4 border-purple-500">
+								<div class="flex items-start">
+									<div
+										class="bg-purple-100 text-purple-600 rounded-xl p-3 mr-4"
+									>
+										<i class="fas fa-history"></i>
+									</div>
+									<div>
+										<h4 class="text-xl font-bold text-gray-900 mb-2">
+											Immutable Audit Logs
+										</h4>
+										<p class="text-gray-600">
+											Never delete, only append. Timestamp everything for
+											complete historical tracking and compliance.
+										</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Right Column -->
+					<div data-aos="fade-left">
+						<h3 class="text-3xl font-bold text-gray-900 mb-8 flex items-center">
+							<div
+								class="bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl p-3 mr-4"
+							>
+								<i class="fas fa-code"></i>
+							</div>
+							Developer Mantra
+						</h3>
+
+						<div
+							class="bg-gradient-to-br from-gray-900 to-gray-800 text-white p-8 rounded-2xl shadow-2xl mb-8"
+						>
+							<div class="text-5xl mb-6 text-center text-gray-400">
+								<i class="fas fa-quote-left"></i>
+							</div>
+							<p class="text-2xl font-bold text-center mb-8">
+								"If a business rule can't be coded, it doesn't belong in Prop
+								Nest."
+							</p>
+							<div class="text-center">
+								<div
+									class="inline-flex items-center bg-gray-700 px-5 py-2.5 rounded-full"
+								>
+									<i class="fas fa-robot mr-3 text-green-400"></i>
+									<span class="font-medium">Pure Automation Philosophy</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="card p-6 border border-yellow-200 bg-yellow-50">
+							<h4
+								class="text-xl font-bold text-gray-900 mb-4 flex items-center"
+							>
+								<i class="fas fa-exclamation-triangle text-yellow-600 mr-3"></i>
+								Anti-Patterns to Avoid
+							</h4>
+							<div class="grid grid-cols-2 gap-3">
+								<div class="flex items-center">
+									<i class="fas fa-times text-red-500 mr-3"></i>
+									<span class="text-gray-700">Manual commission overrides</span>
+								</div>
+								<div class="flex items-center">
+									<i class="fas fa-times text-red-500 mr-3"></i>
+									<span class="text-gray-700">Soft deletes on finances</span>
+								</div>
+								<div class="flex items-center">
+									<i class="fas fa-times text-red-500 mr-3"></i>
+									<span class="text-gray-700">Broker-to-broker transfers</span>
+								</div>
+								<div class="flex items-center">
+									<i class="fas fa-times text-red-500 mr-3"></i>
+									<span class="text-gray-700">Credit-based payments</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Feature Requirements -->
+				<div data-aos="fade-up">
+					<h3 class="text-3xl font-bold text-gray-900 mb-8 text-center">
+						Every Feature Must
+					</h3>
+					<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+						<div class="card p-6 text-center">
+							<div
+								class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto mb-5"
+							>
+								<i class="fas fa-cogs text-white text-2xl"></i>
+							</div>
+							<h4 class="text-xl font-bold text-gray-900 mb-3">
+								Be Automatable
+							</h4>
+							<p class="text-gray-600">
+								No manual interventions in core processes
+							</p>
+						</div>
+
+						<div class="card p-6 text-center">
+							<div
+								class="w-14 h-14 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-5"
+							>
+								<i class="fas fa-clipboard-list text-white text-2xl"></i>
+							</div>
+							<h4 class="text-xl font-bold text-gray-900 mb-3">
+								Generate Audit Trails
+							</h4>
+							<p class="text-gray-600">
+								Complete visibility into every transaction
+							</p>
+						</div>
+
+						<div class="card p-6 text-center">
+							<div
+								class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-5"
+							>
+								<i class="fas fa-robot text-white text-2xl"></i>
+							</div>
+							<h4 class="text-xl font-bold text-gray-900 mb-3">
+								Minimize Human Decisions
+							</h4>
+							<p class="text-gray-600">Algorithmic decision-making only</p>
+						</div>
+
+						<div class="card p-6 text-center">
+							<div
+								class="w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mx-auto mb-5"
+							>
+								<i class="fas fa-chart-line text-white text-2xl"></i>
+							</div>
+							<h4 class="text-xl font-bold text-gray-900 mb-3">
+								Scale Without Headcount
+							</h4>
+							<p class="text-gray-600">System handles volume, not people</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA Section -->
+		<section
+			class="py-20 bg-gradient-to-r from-blue-900 to-blue-800 text-white"
+		>
+			<div class="container-custom">
+				<div class="max-w-3xl mx-auto text-center">
+					<h2 class="text-4xl font-bold mb-6">
+						Ready to Automate Your Real Estate Leads?
+					</h2>
+					<p class="text-xl text-blue-100 mb-10">
+						Join the platform where the system is the boss, not humans.
+						Experience zero negotiations, pure automation.
+					</p>
+
+					<div class="flex flex-col sm:flex-row gap-4 justify-center">
+						<button
+							class="px-8 py-4 bg-white text-blue-700 font-bold rounded-xl hover:bg-gray-100 transition-all shadow-xl flex items-center justify-center focus-visible"
+						>
+							<i class="fas fa-calendar-check mr-3"></i>
+							Schedule a Demo
+						</button>
+						<button
+							class="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-xl hover:bg-white/10 transition-all flex items-center justify-center focus-visible"
+						>
+							<i class="fas fa-file-alt mr-3"></i>
+							Download Whitepaper
+						</button>
+					</div>
+
+					<div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+						<div>
+							<div class="text-3xl font-bold mb-2">10K+</div>
+							<div class="text-blue-200">Leads Processed</div>
+						</div>
+						<div>
+							<div class="text-3xl font-bold mb-2">99.9%</div>
+							<div class="text-blue-200">System Uptime</div>
+						</div>
+						<div>
+							<div class="text-3xl font-bold mb-2">0</div>
+							<div class="text-blue-200">Manual Disputes</div>
+						</div>
+						<div>
+							<div class="text-3xl font-bold mb-2">100%</div>
+							<div class="text-blue-200">Automated</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="bg-gray-900 text-white py-12">
+			<div class="container-custom">
+				<div class="grid md:grid-cols-4 gap-10 mb-10">
+					<div>
+						<div class="flex items-center mb-6">
+							<div
+								class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center mr-3"
+							>
+								<i class="fas fa-home"></i>
+							</div>
+							<div>
+								<h3 class="text-xl font-bold">Prop Nest</h3>
+								<p class="text-gray-400 text-sm">Automated Lead Distribution</p>
+							</div>
+						</div>
+						<p class="text-gray-400">
+							The automated real estate lead distribution system where the
+							system is the boss, not humans.
+						</p>
+					</div>
+
+					<div>
+						<h4 class="text-lg font-bold mb-6">Product</h4>
+						<ul class="space-y-3">
+							<li>
+								<a
+									href="#overview"
+									class="text-gray-400 hover:text-white transition-colors"
+									>Overview</a
+								>
+							</li>
+							<li>
+								<a
+									href="#workflow"
+									class="text-gray-400 hover:text-white transition-colors"
+									>Workflow</a
+								>
+							</li>
+							<li>
+								<a
+									href="#affiliates"
+									class="text-gray-400 hover:text-white transition-colors"
+									>Affiliates</a
+								>
+							</li>
+							<li>
+								<a
+									href="#architecture"
+									class="text-gray-400 hover:text-white transition-colors"
+									>Architecture</a
+								>
+							</li>
+						</ul>
+					</div>
+
+					<div>
+						<h4 class="text-lg font-bold mb-6">Resources</h4>
+						<ul class="space-y-3">
+							<li>
+								<a
+									href="#"
+									class="text-gray-400 hover:text-white transition-colors"
+									>Documentation</a
+								>
+							</li>
+							<li>
+								<a
+									href="#"
+									class="text-gray-400 hover:text-white transition-colors"
+									>API Reference</a
+								>
+							</li>
+							<li>
+								<a
+									href="#"
+									class="text-gray-400 hover:text-white transition-colors"
+									>Case Studies</a
+								>
+							</li>
+							<li>
+								<a
+									href="#"
+									class="text-gray-400 hover:text-white transition-colors"
+									>Blog</a
+								>
+							</li>
+						</ul>
+					</div>
+
+					<div>
+						<h4 class="text-lg font-bold mb-6">Connect</h4>
+						<div class="flex space-x-4 mb-6">
+							<a
+								href="#"
+								class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors focus-visible"
+							>
+								<i class="fab fa-twitter"></i>
+							</a>
+							<a
+								href="#"
+								class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors focus-visible"
+							>
+								<i class="fab fa-linkedin-in"></i>
+							</a>
+							<a
+								href="#"
+								class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors focus-visible"
+							>
+								<i class="fab fa-github"></i>
+							</a>
+						</div>
+						<p class="text-gray-400 text-sm">contact@propnest.com</p>
+					</div>
+				</div>
+
+				<div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+					<p>
+						&copy; 2023 Prop Nest. All rights reserved. | Built with
+						<i class="fas fa-heart text-red-500 mx-1"></i> for automated real
+						estate lead distribution
+					</p>
+					<p class="mt-2 text-sm">
+						"The system is the boss, not humans" - Prop Nest Philosophy
+					</p>
+				</div>
+			</div>
+		</footer>
+
+		<!-- Back to Top Button -->
+		<button
+			id="backToTop"
+			class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-full shadow-xl hover:from-blue-700 hover:to-blue-800 transition-all opacity-0 translate-y-10 focus-visible z-40"
+		>
+			<i class="fas fa-arrow-up"></i>
+		</button>
+
+		<!-- Scripts -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+		<script>
+			// Initialize AOS animations
+			AOS.init({
+				duration: 800,
+				once: true,
+				offset: 100,
+			});
+
+			// Navigation scroll effect
+			const navbar = document.getElementById('navbar');
+			window.addEventListener('scroll', () => {
+				if (window.scrollY > 100) {
+					navbar.classList.add('nav-scrolled');
+				} else {
+					navbar.classList.remove('nav-scrolled');
+				}
+			});
+
+			// Mobile menu toggle
+			const mobileMenuButton = document.getElementById('mobileMenuButton');
+			const mobileMenu = document.getElementById('mobileMenu');
+
+			mobileMenuButton.addEventListener('click', () => {
+				mobileMenu.classList.toggle('hidden');
+			});
+
+			// Close mobile menu when clicking outside
+			document.addEventListener('click', (e) => {
+				if (
+					!mobileMenuButton.contains(e.target) &&
+					!mobileMenu.contains(e.target)
+				) {
+					mobileMenu.classList.add('hidden');
+				}
+			});
+
+			// Tab functionality
+			const tabButtons = document.querySelectorAll('.tab-button');
+			const tabContents = document.querySelectorAll('.tab-content');
+
+			tabButtons.forEach((button) => {
+				button.addEventListener('click', () => {
+					const tabId = button.getAttribute('data-tab');
+
+					// Remove active class from all buttons and contents
+					tabButtons.forEach((btn) => btn.classList.remove('active'));
+					tabContents.forEach((content) => content.classList.remove('active'));
+
+					// Add active class to clicked button and corresponding content
+					button.classList.add('active');
+					document.getElementById(tabId).classList.add('active');
+				});
+			});
+
+			// Back to top button
+			const backToTopButton = document.getElementById('backToTop');
+
+			window.addEventListener('scroll', () => {
+				if (window.pageYOffset > 300) {
+					backToTopButton.classList.remove('opacity-0', 'translate-y-10');
+					backToTopButton.classList.add('opacity-100', 'translate-y-0');
+				} else {
+					backToTopButton.classList.remove('opacity-100', 'translate-y-0');
+					backToTopButton.classList.add('opacity-0', 'translate-y-10');
+				}
+			});
+
+			backToTopButton.addEventListener('click', () => {
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+			});
+
+			// Hero progress bar
+			const heroProgress = document.getElementById('heroProgress');
+			window.addEventListener('scroll', () => {
+				const scrollTop = window.pageYOffset;
+				const heroHeight =
+					document.querySelector('.hero-gradient').offsetHeight;
+				const progress = (scrollTop / heroHeight) * 100;
+				heroProgress.style.width = Math.min(progress, 100) + '%';
+			});
+
+			// Smooth scrolling for anchor links
+			document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+				anchor.addEventListener('click', function (e) {
+					e.preventDefault();
+
+					const targetId = this.getAttribute('href');
+					if (targetId === '#') return;
+
+					const targetElement = document.querySelector(targetId);
+					if (targetElement) {
+						window.scrollTo({
+							top: targetElement.offsetTop - 100,
+							behavior: 'smooth',
+						});
+
+						// Close mobile menu if open
+						mobileMenu.classList.add('hidden');
+					}
+				});
+			});
+
+			// Add focus styles for keyboard navigation
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'Tab') {
+					document.body.classList.add('keyboard-nav');
+				}
+			});
+
+			document.addEventListener('mousedown', () => {
+				document.body.classList.remove('keyboard-nav');
+			});
+		</script>
+	</body>
+</html>
